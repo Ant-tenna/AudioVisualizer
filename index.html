@@ -4,12 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Audio visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Iceland&display=swap" rel="stylesheet">
 </head>
 <body>
-    <input type="file" id="file" accept="Audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
 
+    <div id="selection">
+        <h1>Ant Audio Visualizer</h1>
+        <input type="file" id="file" accept="Audio/*">
+        <audio id="audio" controls></audio>
+    </div>
+
+    <div id="audioBellow">
+        <canvas id="canvas""></canvas>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>

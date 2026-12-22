@@ -25,7 +25,7 @@ audio.onplay = () => {
         source.connect(analyzer);
         analyzer.connect(audioCtx.destination);
 
-        analyzer.fftSize = 128
+        analyzer.fftSize = 512;
 
         data = new Uint8Array(analyzer.frequencyBinCount);
 
@@ -41,6 +41,7 @@ function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const barWidth = canvas.width / data.length;
 
+    ctx.fillStyle = "red";
     for(let i = 0; i < data.length; i++){
         const height = data[i];
 

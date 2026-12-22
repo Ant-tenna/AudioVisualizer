@@ -1,0 +1,81 @@
+html, body{
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+body{
+    position: relative;
+    isolation: isolate;
+    background: rgb(3, 14, 28);
+    background: linear-gradient(90deg, rgba(2, 10, 20, 1), rgba(8, 3, 38, 1), rgba(18,54,89,1));
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgb(46, 54, 63) 2px, transparent 1.5px),
+        radial-gradient(circle, rgb(90, 107, 126) 1.5px, transparent 2.5px);
+    background-size: 80px 80px, 80px 80px;
+    background-position: 40px 40px, 0 0;
+    opacity: 0.8;
+    animation: dots 12s linear infinite;
+}
+
+@keyframes dots {
+    from {
+        background-position: 40px 40px, 0 0;
+    }
+    to {
+        background-position: 40px 280px, 0px 240px;
+    }
+}
+
+
+.iceland-regular {
+  font-family: "Iceland", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+h1{
+  font-family: "Iceland", sans-serif;
+  font-weight: 400;
+  color: red;    
+}
+
+p{
+    font-family: "Iceland", sans-serif;
+    font-weight: 400;
+    color: azure;
+    font-size: 1.5em;
+}
+
+#selection{
+    margin: 20px;
+    position: absolute;
+    display: grid;
+    gap: 30px;
+    width: 340px;
+    height: 380px;
+    border: 3px solid white;
+    border-radius: 15px;
+    place-items: center;
+    align-items: center;
+    background: rgb(3, 14, 28);
+}
+
+#audioBellow{
+    position: absolute;
+    bottom: 0px;
+}
+
+#canvas{
+    width: 2000px;
+    height: 300px;
+}
