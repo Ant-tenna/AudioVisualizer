@@ -1,9 +1,12 @@
+import WaveSurfer from "https://cdn.jsdelivr.net/npm/wavesurfer.js@8.1.1/dist/wavesurfer.esm.js";
+
 const file = document.getElementById("file");
 const audio = document.getElementById("audio");
 const selection = document.getElementById("selection");
 const hideButton = document.getElementById("hideSelection");
 const showButton = document.getElementById("showSelection");
 const playButton = document.getElementById("playButton")
+const volume = document.getElementById("volume");
 
 const arriba = document.getElementById("canvasArriba");
 const abajo = document.getElementById("canvasAbajo");
@@ -23,12 +26,50 @@ function ajustarCanvas() {
 ajustarCanvas();
 window.addEventListener("resize", ajustarCanvas);
 
+const wavesurfer = WaveSurfer.create({
+    container: "#waveform",
+    media: audio,
+    height: window.innerHeight * 0.7,
+    waveColor: "#282548", 
+    progressColor: "#e0f6fa",
+    barGap: 2,
+    minPxPerSec: 100, 
+    autoScroll: true, 
+    autoCenter: true,  
+    hideScrollbar: true,
+});
+
 file.onchange = () => {
     if(!file.files.length) return;
 
     audio.src = URL.createObjectURL(file.files[0]);
+    wavesurfer.loadBlob(file.files[0]);
 
 }
+
+playButton.onclick = () => {
+    if (!audio.src) return; // todavía no hay canción
+
+    if (audio.paused) {
+        audio.play();
+    } else {
+        audio.pause();
+    }
+};
+
+function buttonUpdate() {
+    playButton.textContent = audio.paused ? "▶" : "❚❚";
+    playButton.ariaLabel = audio.paused ? "Play" : "Pause";
+}
+
+audio.addEventListener("play", buttonUpdate);
+audio.addEventListener("pause", buttonUpdate);
+audio.addEventListener("emptied", buttonUpdate);
+
+audio.volume = volume.value;
+volume.oninput = () => {
+    audio.volume = volume.value;
+};
 
 hideButton.onclick = () => {
     selection.hidden = true;
