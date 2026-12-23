@@ -3,6 +3,7 @@ const audio = document.getElementById("audio");
 const selection = document.getElementById("selection");
 const hideButton = document.getElementById("hideSelection");
 const showButton = document.getElementById("showSelection");
+const playButton = document.getElementById("playButton")
 
 const arriba = document.getElementById("canvasArriba");
 const abajo = document.getElementById("canvasAbajo");
@@ -65,7 +66,7 @@ function draw() {
     ctxArriba.clearRect(0, 0, arriba.width, arriba.height);
     ctxAbajo.clearRect(0, 0, abajo.width, abajo.height);
 
-    const total = Math.floor(data.length * 0.8);
+    const total = Math.floor(data.length * 1);
     const barWidth = arriba.width / total;
 
 
@@ -82,8 +83,9 @@ function draw() {
         ctxAbajo.fillRect(x, abajo.height - height, barWidth - 2, height);
 
         // arriba: nace en el borde superior (y = 0) y baja
-        ctxArriba.fillRect(x, 0, barWidth - 2, height);
+        ctxArriba.fillRect(arriba.width - x - barWidth, 0, barWidth - 2, height);
     }
 
     requestAnimationFrame(draw);
 }
+

@@ -18,10 +18,34 @@
         <label for="file">Choose a song</label>
         <input type="file" id="file" accept="Audio/*">
         <audio id="audio" controls></audio>
+        <div id="customPlayer" class="player">
+          <button id="playButton">▶</button>
+        </div>
+        <input type="range" min="0" max="1" step="0.1" value="0.5" class="volume slider">
         <button id="hideSelection">Hide</button>
     </div>
 
+
     <button id="showSelection" hidden>Show</button>
+
+    <div id="waveform">
+        <!-- the waveform will be rendered here -->
+    </div>
+
+    <script type="module">
+    import WaveSurfer from 'https://cdn.jsdelivr.net/npm/wavesurfer.js@8.0.0-beta.4/dist/wavesurfer.esm.js'
+
+    const wavesurfer = WaveSurfer.create({
+    container: '#waveform',
+    waveColor: '#4F4A85',
+    progressColor: '#383351',
+    url: 'blob:http://127.0.0.1:5500/7e2dc6ee-d028-4ac1-931b-e85e0ba52154',
+    })
+
+    wavesurfer.on('interaction', () => {
+    wavesurfer.play()
+    })
+    </script>
 
     <canvas id="canvasAbajo" class="wave"></canvas>
     <script src="script.js"></script>

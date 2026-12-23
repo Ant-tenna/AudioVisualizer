@@ -79,7 +79,7 @@ label{
     background: rgba(2, 9, 18, 0.9);
 }
 
-.ondas{
+.wave{
     position: fixed;
     left: 0;
     width: 100%;
@@ -106,7 +106,7 @@ button{
     cursor: pointer;
 }
 
-button::hover {
+button:hover {
     background: #a5353d;
 }
 
@@ -117,4 +117,30 @@ input::file-selector-button{
     border-radius: 6px;
     font-size: 1.2em;
     cursor: pointer;
+}
+
+audio::-webkit-media-controls-panel {
+  background: transparent;
+  border: 2px solid #a5353d;
+}
+
+.player button{
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+#waveform {
+    top: 50%;
+    left: 50%;
+    animation: slide;
+}
+
+@keyframes slide {
+    from{
+        background-position: 100% 100%;
+    }
+    to {
+        background-position: 0% 0%;
+    }
 }
