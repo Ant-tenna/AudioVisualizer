@@ -11,15 +11,19 @@
 </head>
 <body>
 
+    <canvas id="canvasArriba" class="wave"></canvas>
+
     <div id="selection">
         <h1>Ant Audio Visualizer</h1>
+        <label for="file">Choose a song</label>
         <input type="file" id="file" accept="Audio/*">
         <audio id="audio" controls></audio>
+        <button id="hideSelection">Hide</button>
     </div>
 
-    <div id="audioBellow">
-        <canvas id="canvas""></canvas>
-    </div>
+    <button id="showSelection" hidden>Show</button>
+
+    <canvas id="canvasAbajo" class="wave"></canvas>
     <script src="script.js"></script>
 </body>
 </html>

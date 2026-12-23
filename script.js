@@ -1,18 +1,42 @@
 const file = document.getElementById("file");
 const audio = document.getElementById("audio");
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
+const selection = document.getElementById("selection");
+const hideButton = document.getElementById("hideSelection");
+const showButton = document.getElementById("showSelection");
+
+const arriba = document.getElementById("canvasArriba");
+const abajo = document.getElementById("canvasAbajo");
+const ctxArriba = arriba.getContext("2d");
+const ctxAbajo = abajo.getContext("2d");
 
 let audioCtx;
 let analyzer;
 let data;
+
+function ajustarCanvas() {
+    for (const canvas of [arriba, abajo]) {
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+    }
+}
+ajustarCanvas();
+window.addEventListener("resize", ajustarCanvas);
 
 file.onchange = () => {
     if(!file.files.length) return;
 
     audio.src = URL.createObjectURL(file.files[0]);
 
+}
 
+hideButton.onclick = () => {
+    selection.hidden = true;
+    showButton.hidden = false;
+}
+
+showButton.onclick = () => {
+    selection.hidden = false;
+    showButton.hidden = true;
 }
 
 audio.onplay = () => {
@@ -25,7 +49,7 @@ audio.onplay = () => {
         source.connect(analyzer);
         analyzer.connect(audioCtx.destination);
 
-        analyzer.fftSize = 512;
+        analyzer.fftSize = 256;
 
         data = new Uint8Array(analyzer.frequencyBinCount);
 
@@ -38,19 +62,27 @@ audio.onplay = () => {
 function draw() {
     analyzer.getByteFrequencyData(data);
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const barWidth = canvas.width / data.length;
+    ctxArriba.clearRect(0, 0, arriba.width, arriba.height);
+    ctxAbajo.clearRect(0, 0, abajo.width, abajo.height);
 
-    ctx.fillStyle = "red";
-    for(let i = 0; i < data.length; i++){
-        const height = data[i];
+    const total = Math.floor(data.length * 0.8);
+    const barWidth = arriba.width / total;
 
-        ctx.fillRect(
-            i * barWidth,
-            canvas.height - height,
-            barWidth - 1,
-            height
-        );
+
+    for(let i = 0; i < total; i++){
+        
+        const height = (data[i] / 255) * abajo.height;
+        const x = i * barWidth;
+
+        const color = "#a5353d";
+        ctxArriba.fillStyle = color;
+        ctxAbajo.fillStyle = color;
+
+        // abajo: la barra nace en el borde inferior y sube
+        ctxAbajo.fillRect(x, abajo.height - height, barWidth - 2, height);
+
+        // arriba: nace en el borde superior (y = 0) y baja
+        ctxArriba.fillRect(x, 0, barWidth - 2, height);
     }
 
     requestAnimationFrame(draw);

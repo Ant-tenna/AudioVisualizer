@@ -1,3 +1,6 @@
+*{
+    box-sizing: border-box;
+}
 html, body{
     margin: 0;
     height: 100%;
@@ -8,8 +11,9 @@ html, body{
 body{
     position: relative;
     isolation: isolate;
-    background: rgb(3, 14, 28);
-    background: linear-gradient(90deg, rgba(2, 10, 20, 1), rgba(8, 3, 38, 1), rgba(18,54,89,1));
+    background: rgb(3, 3, 3);
+    background: linear-gradient(90deg, rgb(3, 3, 3), rgb(3, 2, 10), rgb(8, 9, 31));
+    color: azure;
 }
 
 body::before {
@@ -19,12 +23,12 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background-image:
-        radial-gradient(circle, rgb(46, 54, 63) 2px, transparent 1.5px),
-        radial-gradient(circle, rgb(90, 107, 126) 1.5px, transparent 2.5px);
+        radial-gradient(circle, #cfcfce 1px, transparent 1px),
+        radial-gradient(circle, #feffff 0.5px, transparent 1.5px);
     background-size: 80px 80px, 80px 80px;
     background-position: 40px 40px, 0 0;
     opacity: 0.8;
-    animation: dots 12s linear infinite;
+    animation: dots 6s linear infinite;
 }
 
 @keyframes dots {
@@ -46,7 +50,7 @@ body::before {
 h1{
   font-family: "Iceland", sans-serif;
   font-weight: 400;
-  color: red;    
+  color: #a5353d;    
 }
 
 p{
@@ -56,26 +60,61 @@ p{
     font-size: 1.5em;
 }
 
+label{
+    font-size: 1.5rem;
+}
+
 #selection{
     margin: 20px;
-    position: absolute;
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 30px;
     width: 340px;
     height: 380px;
-    border: 3px solid white;
-    border-radius: 15px;
+    border: 1px solid rgba(147, 176, 240, 0.35);
+    border-radius: 2px;
     place-items: center;
     align-items: center;
-    background: rgb(3, 14, 28);
+    background: rgba(2, 9, 18, 0.9);
 }
 
-#audioBellow{
-    position: absolute;
-    bottom: 0px;
+.ondas{
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 30vh;
+    pointer-events: none;
 }
 
-#canvas{
-    width: 2000px;
-    height: 300px;
+#canvasArriba{
+    top: 0;
+}
+
+#canvasAbajo{
+    bottom: 0;
+}
+
+[hidden]{ display: none !important; }
+
+button{
+    font-family: "Iceland", sans-serif;
+    background: transparent;
+    color: azure;
+    border-radius: 6px;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+button::hover {
+    background: #a5353d;
+}
+
+input::file-selector-button{
+    font-family: "Iceland", sans-serif;
+    background: transparent;
+    color: azure;
+    border-radius: 6px;
+    font-size: 1.2em;
+    cursor: pointer;
 }
